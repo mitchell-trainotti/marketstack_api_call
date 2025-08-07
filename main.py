@@ -39,6 +39,8 @@ def getData():
 # Store to BigQuery staging table
 def store_to_bigquery(df):
     PROJECT_ID = os.getenv('PROJECT_ID')
+    if PROJECT_ID == None:
+        PROJECT_ID = input('PROJECT_ID is blank please insert here: ')
     DATASET_ID = "stocks"
     TABLE_ID = "closing_landing"
     FULL_TABLE_ID = f"{PROJECT_ID}.{DATASET_ID}.{TABLE_ID}"
